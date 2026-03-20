@@ -1,0 +1,259 @@
+<!doctype html>
+
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Orçamento - RJ Refrigeração</title>
+  <style>
+    :root{--blue:#153a6b;--light:#f4f7fb;--accent:#0b4a8b}
+    *{box-sizing:border-box;font-family:Inter, Arial, Helvetica, sans-serif}
+    body{background:var(--light);padding:18px}
+    .paper{max-width:800px;margin:0 auto;background:white;border-radius:6px;box-shadow:0 6px 22px rgba(0,0,0,.08);overflow:hidden}
+    header{background:linear-gradient(90deg,var(--blue),#2b5390);color:#fff;padding:22px 24px;display:flex;align-items:center;justify-content:space-between}
+    header .left{max-width:60%}
+    h1{margin:0;font-size:28px}
+    .company small, .company p{display:block;color:#dfeaf7}
+    .logo{width:140px;height:70px;background:white;border-radius:4px;padding:6px;display:flex;align-items:center;justify-content:center}.fields{padding:18px 22px;border-bottom:6px solid #e9eef6}
+.row{display:flex;gap:14px;margin-bottom:10px}
+.field{flex:1}
+label{font-weight:700;color:var(--blue);display:block;margin-bottom:6px}
+input[type=text], input[type=tel], textarea{width:100%;padding:10px;border:2px solid #d7e1f2;border-radius:8px;background:#f8fbff}
+textarea{min-height:48px}
+
+table{width:100%;border-collapse:collapse;margin-top:8px}
+th, td{border:2px solid #e7eef9;padding:12px;text-align:left}
+th{background:var(--blue);color:#fff}
+.right{text-align:right}
+.small{font-size:13px;color:#456}
+
+.controls{display:flex;gap:10px;align-items:center;padding:12px 22px}
+button{background:var(--accent);color:#fff;border:0;padding:10px 12px;border-radius:8px;cursor:pointer}
+button.secondary{background:#506f9a}
+.muted{background:#eef3fb;color:#123}
+
+.summary{padding:12px 22px 28px;display:flex;gap:16px;align-items:center;justify-content:flex-end}
+.summary .box{background:#f5f8fb;padding:10px 12px;border-radius:8px;border:1px solid #e2eaf6}
+.obs{padding:12px 22px;color:#214a76}
+footer{padding:10px 22px;border-top:1px solid #f0f4fb;background:#fbfdff}
+
+/* responsive */
+@media(max-width:720px){.row{flex-direction:column}.logo{width:110px}}
+
+  </style>
+</head>
+<body>
+  <div class="paper" id="budget">
+    <header>
+      <div class="left">
+        <h1>Orçamento</h1>
+        <div class="company">
+          <small>RJ Refrigeração</small>
+          <p class="small">CNPJ: 56.150.009/0001-33 • Endereço: Tabuleiro do Pinto / Rio Largo • Tel: (82) 9 9430-5066</p>
+        </div>
+      </div>
+      <div class="logo">
+        <strong style="color:var(--blue)">LOGO</strong>
+      </div>
+    </header><section class="fields">
+  <div class="row">
+    <div class="field">
+      <label>Cliente</label>
+      <input id="cliente" type="text" placeholder="Nome do cliente / empresa" value="Câmara municipal">
+    </div>
+    <div class="field">
+      <label>CNPJ / CPF</label>
+      <input id="cnpj" type="text" placeholder="CNPJ ou CPF" value="35.373.950/0001-46">
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="field"><label>Endereço</label><input id="endereco" type="text" value="Travessa Santa Quitéria/ Joaquim Gomes"></div>
+    <div class="field"><label>Telefone</label><input id="telefone" type="tel" value=""></div>
+  </div>
+
+  <div>
+    <label>Descrição do serviço</label>
+    <table id="items">
+      <thead>
+        <tr>
+          <th style="width:46%">Descrição do Serviço</th>
+          <th style="width:12%">Quant.</th>
+          <th style="width:18%">Unitário (R$)</th>
+          <th style="width:18%" class="right">Total (R$)</th>
+          <th style="width:6%"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><input class="item-desc" value="Limpeza Ar condicionado" style="width:100%;border:0;background:transparent"></td>
+          <td><input class="item-qty" type="number" min="0" value="9"></td>
+          <td><input class="item-unit" type="text" value="700,00"></td>
+          <td class="right item-total">R$ 6.300,00</td>
+          <td><button class="removeBtn secondary" title="Remover">–</button></td>
+        </tr>
+        <tr>
+          <td><input class="item-desc" value="Instalação" style="width:100%;border:0;background:transparent"></td>
+          <td><input class="item-qty" type="number" min="0" value="1"></td>
+          <td><input class="item-unit" type="text" value="1.100,00"></td>
+          <td class="right item-total">R$ 1.100,00</td>
+          <td><button class="removeBtn secondary" title="Remover">–</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="controls">
+    <button id="addRow">Adicionar item</button>
+    <button id="clearRows" class="secondary muted">Limpar itens</button>
+  </div>
+
+  <div class="summary">
+    <div class="box">
+      <div class="small">Total:</div>
+      <div id="totalDisplay" style="font-weight:800;font-size:18px">R$ 7.400,00</div>
+    </div>
+  </div>
+
+  <div class="obs">
+    <strong>Observações</strong>
+    <p class="small">1. Este orçamento é válido por 30 dias a partir da data de emissão.</p>
+  </div>
+</section>
+
+<footer>
+  <div style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+    <div style="flex:1">
+      <div class="small">Data: <input id="date" type="text" placeholder="DD/MM/AAAA" style="padding:6px;border-radius:6px;border:1px solid #e3eef7"></div>
+      <div class="small" style="margin-top:8px">Assinatura do Cliente: ______________________________</div>
+      <div class="small" style="margin-top:6px">Assinatura do Técnico: ______________________________</div>
+    </div>
+
+    <div style="display:flex;gap:8px;align-items:center">
+      <button id="generatePdf">Gerar PDF</button>
+      <button id="downloadPdf" class="secondary">Baixar PDF</button>
+      <button id="sharePdf" class="secondary">Gerar e Enviar (compartilhar)</button>
+    </div>
+  </div>
+</footer>
+
+  </div>  <!-- bibliotecas -->  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>  <script>
+    // utilidades
+    const toNumber = s => {
+      if(typeof s === 'number') return s;
+      if(!s) return 0;
+      // aceita formatos com vírgula e pontos
+      s = String(s).trim();
+      s = s.replace(/\./g,'').replace(/,/g,'.');
+      const n = parseFloat(s);
+      return isNaN(n)?0:n;
+    }
+    const fmt = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+
+    // calcular totais
+    function recalc(){
+      const tbody = document.querySelector('#items tbody');
+      let total = 0;
+      tbody.querySelectorAll('tr').forEach(row=>{
+        const qty = toNumber(row.querySelector('.item-qty').value);
+        const unit = toNumber(row.querySelector('.item-unit').value);
+        const t = qty * unit;
+        total += t;
+        row.querySelector('.item-total').textContent = fmt(t);
+      });
+      document.getElementById('totalDisplay').textContent = fmt(total);
+    }
+
+    // atualiza quando inputs mudam
+    document.addEventListener('input', e=>{
+      if(e.target.matches('.item-qty') || e.target.matches('.item-unit')) recalc();
+    });
+
+    // adicionar/remover linhas
+    document.getElementById('addRow').addEventListener('click', ()=>{
+      const tbody = document.querySelector('#items tbody');
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><input class="item-desc" style="width:100%;border:0;background:transparent" value=""></td>
+        <td><input class="item-qty" type="number" min="0" value="1"></td>
+        <td><input class="item-unit" type="text" value="0,00"></td>
+        <td class="right item-total">R$ 0,00</td>
+        <td><button class="removeBtn secondary" title="Remover">–</button></td>
+      `;
+      tbody.appendChild(tr);
+    });
+
+    document.getElementById('clearRows').addEventListener('click', ()=>{
+      const tbody = document.querySelector('#items tbody');
+      tbody.innerHTML = '';
+      recalc();
+    });
+
+    document.querySelector('#items tbody').addEventListener('click', e=>{
+      if(e.target.matches('.removeBtn')){
+        const tr = e.target.closest('tr');
+        tr.remove();
+        recalc();
+      }
+    });
+
+    // inicializa
+    recalc();
+
+    // gera PDF (utilizando html2pdf)
+    function generatePdfBlob(){
+      const element = document.getElementById('budget');
+      // preparando alguns ajustes antes de gerar
+      const opt = {
+        margin: 10,
+        filename: (document.getElementById('cliente').value || 'orcamento') + '.pdf',
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      };
+
+      return html2pdf().set(opt).from(element).outputPdf('blob');
+    }
+
+    // botão gerar: abre em nova aba
+    document.getElementById('generatePdf').addEventListener('click', async ()=>{
+      const blob = await generatePdfBlob();
+      const url = URL.createObjectURL(blob);
+      window.open(url, '_blank');
+    });
+
+    // botão download
+    document.getElementById('downloadPdf').addEventListener('click', async ()=>{
+      const blob = await generatePdfBlob();
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = (document.getElementById('cliente').value || 'orcamento') + '.pdf';
+      document.body.appendChild(a); a.click(); a.remove();
+    });
+
+    // botão compartilhar (Web Share API) - funciona em muitos celulares modernos
+    document.getElementById('sharePdf').addEventListener('click', async ()=>{
+      const blob = await generatePdfBlob();
+      // se navegador suporta compartilhamento de arquivos
+      if(navigator.canShare && navigator.canShare({files:[new File([blob], 'orcamento.pdf', {type:'application/pdf'})]})){
+        const file = new File([blob], (document.getElementById('cliente').value || 'orcamento') + '.pdf', {type:'application/pdf'});
+        try{
+          await navigator.share({files:[file],title:'Orçamento',text:'Segue o orçamento.'});
+          alert('Compartilhamento concluído.');
+        }catch(err){
+          alert('Compartilhamento cancelado ou falhou: '+err.message);
+        }
+        return;
+      }
+
+      // fallback: baixar e abrir instruções para enviar por e-mail/WhatsApp
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = (document.getElementById('cliente').value || 'orcamento') + '.pdf';
+      document.body.appendChild(a); a.click(); a.remove();
+      alert('PDF baixado. Para enviar ao cliente por e-mail anexe o arquivo ao seu e-mail ou compartilhe via WhatsApp.');
+    });
+
+    // sugestão: impedir envio automático de anexos via mailto (não suportado). Se desejar envio automático por e-mail, é necessário implementar endpoint no servidor que receba o PDF e envie o e-mail (posso ajudar com esse código servidor se quiser).
+  </script></body>
+</html>
